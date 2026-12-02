@@ -7,7 +7,7 @@ name: 틈새 키워드 조사
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, claude/week-1-kickoff-3dzyb3]
     paths: ["market/niche.py", "config/niche_keywords.yaml", ".github/workflows/keyword-niche.yml"]
   schedule:
     - cron: "0 22 * * 0"   # KST 월요일 07:00 (주 1회)
