@@ -7,7 +7,7 @@
         {"type": "grok", "창": "그록-경제조사", "붙여넣기위치": "그록 「경제 조사」 프로젝트", "원본": ["prompts/project/그록-경제-조사.md"]},
         {"type": "grok", "창": "그록-경제부동산조사", "붙여넣기위치": "그록 「경제 부동산조사」 프로젝트", "원본": ["prompts/project/그록-경제-부동산조사.md"]},
         {"type": "grok", "창": "그록-경제사진수집", "붙여넣기위치": "그록 「경제 사진수집」 프로젝트", "원본": ["prompts/project/그록-경제-사진수집.md"]},
-        {"type": "aside", "창": "어사이드-경제", "붙여넣기위치": "어사이드 경제 프로필 지시문", "원본": ["docs/prompts/aside-경제-수집.md", "docs/prompts/aside-경제-저장.md", "docs/prompts/aside-제목트렌드-조사.md", "docs/prompts/aside-경제-발행이력-수집.md"]},
+        {"type": "aside", "창": "어사이드-경제", "붙여넣기위치": "어사이드 경제 프로필 지시문", "원본": ["docs/prompts/aside-경제-루틴-자동.md"]},
         {"type": "claude_auto", "창": "참고-경제", "붙여넣기위치": "Claude Code 자동(붙여넣기 X)", "원본": ["prompts/project/클로드-경제-글.md", "prompts/project/클로드-경제-심층.md", "prompts/project/후킹-라이브러리.md", "prompts/project/사진-프롬프트-리얼리즘-가이드.md", "prompts/project/지피티-경제-사진.md", "docs/prompts/조립-규칙-공통.md"]}
       ]
     },
