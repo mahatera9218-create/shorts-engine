@@ -1864,3 +1864,13 @@ Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
 
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
+
+## 2026-12-13(7) — 연예패션팀 인물 = A/B 세트 로테이션 (아이돌 올인 폐기)
+- 대표: 메인유입 분야비율(배우 58%≫아이돌 12%, 재벌셀럽 12%) 근거로 연예패션팀 인물을 **고정 A/B 세트**로. 하루 단위 A↔B 번갈아, 그날 새 룩·화제 우선, 2일 중복 제외.
+- **A세트(6):** 김희영·김혜수·김민희·제니·한소희·이영애. (김희영=재벌 동행·명품룩, 최태원은 제목 조연.)
+- **B세트(40대+ 여배우 5, 메인유입 실측):** 전도연·송지효·신민아·이민정·김현주.
+- 반영: `클로드-연예패션-V3-글.md`(STEP7-보강에 A/B 세트) + `aside-연예패션-루틴.md`(A단계 걸그룹 올인 → A/B 로테이션, 헤더 갱신). 2026-11-23 '아이돌 올인' 폐기.
+- 세트 명단은 성과 보고 대표 지시로 교체·보강.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
