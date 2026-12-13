@@ -1874,3 +1874,10 @@ Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
 
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
+
+## 2026-12-13(8) — 연예패션 B세트 = 랜덤 (7 수정)
+- 대표: B세트는 고정 명단 말고 **랜덤**. A = 고정 코어(김희영·김혜수·김민희·제니·한소희·이영애), B = **유명 40대+ 여배우 랜덤**(최근 7~10일 안 쓴 사람, A 제외; 예시 풀 전도연·송지효·신민아·이민정·김현주·고현정·김희애·엄정화·손예진·전지현·한지민·공효진·염정아·김남주·이보영 … 풀 밖도 그날 화제면 OK). 하루 단위 A↔B.
+- 반영: V3 프롬프트·aside-연예패션-루틴.md·헤더.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
