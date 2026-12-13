@@ -1856,3 +1856,11 @@
 
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
+
+## 2026-12-13(6) — 부동산 시세차익 = 별도 창 폐기, 「경제 글」 한 창에 '[시세차익] 모드'로 통합 (5 정정)
+- 대표: 별도 창은 프로젝트 폴더가 꼬인다 → 창 늘리지 말고 **한 창에서 수평 분기**(가전 A/B모드처럼). 신설했던 `클로드-경제-부동산-글.md` **삭제.**
+- `클로드-경제-글.md`에 **「★★ [시세차익 모드]」 섹션** 추가(제목 훅 4유형·본문 템플릿 9단계·키워드 밀도·해시태그 10·일반 엔진과 다른 점 명시). 상단 '글 모드' 분기 + line8·§12에 모드 포인터. 입력 `[시세차익]`이면 그 섹션, 아니면 일반 엔진.
+- 어사이드 경제 루틴: 부동산 [시세차익] 소재는 입력 맨 앞 `[시세차익]` 라벨; [이슈]·종목·연금은 라벨 없이. 부호정리에서 [시세차익] 제목 끝 `…`는 `...`로 안 바꿈(시그니처 보존).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
