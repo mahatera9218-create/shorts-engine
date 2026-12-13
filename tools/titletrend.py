@@ -60,6 +60,42 @@ def main():
         sub=[x for x in rows if x[-1] and start<=x[-1]<=end]; s=snap(sub)
         if s: print(f"  {start:%m/%d}~{end:%m/%d}(n{s['n']:3}) {s['큰']:>4}{s['작']:>4}{s['쩜2']:>4}{s['물']:>4}{s['숫']:>4} | {s['연']:>3}%{s['경']:>3}%{s['스']:>3}%")
         start=end+datetime.timedelta(days=1)
+    # 일별 지표 시계열 (지표마다 그날 %)
+    inds={'큰':dq,'작':sq,'..':d2,'물':qq,'숫':nm}
+    daily=defaultdict(dict)  # date -> {ind:pct}
+    for d in dates:
+        sub=[x for x in rows if x[-1]==d]; n=len(sub)
+        for k,f in inds.items(): daily[d][k]=sum(f(x[2]) for x in sub)*100//n if n else 0
+        g=Counter(genre(x[2]) for x in sub); daily[d]['연예뷰']=g['연예뷰티']*100//n if n else 0
+
+    # 어제 vs 오늘 델타
+    if len(dates)>=2:
+        a,b=dates[-2],dates[-1]
+        print(f"\n[어제({a:%m/%d}) → 오늘({b:%m/%d}) 델타]  "+
+              "  ".join(f"{k}{daily[a].get(k,0)}→{daily[b].get(k,0)}({daily[b].get(k,0)-daily[a].get(k,0):+d})" for k in list(inds)+['연예뷰']))
+
+    # 패턴 지속(런렝스): 지표별 3일 추세평균이 '전체 중앙값'의 위/아래로 몇 일째 유지 중 + 과거 런 길이
+    def runs_for(k):
+        vals=[daily[d][k] for d in dates]
+        med=st.median(vals)
+        # 3일 trailing avg
+        roll=[round(st.mean(vals[max(0,i-2):i+1])) for i in range(len(vals))]
+        sign=[1 if roll[i]>=med else -1 for i in range(len(vals))]
+        runs=[]; cur=sign[0]; L=1
+        for s in sign[1:]:
+            if s==cur: L+=1
+            else: runs.append((cur,L)); cur=s; L=1
+        runs.append((cur,L))
+        cur_dir='위(선호↑)' if sign[-1]==1 else '아래(선호↓)'
+        past=[L for _,L in runs[:-1]]
+        avg=round(st.mean(past),1) if past else '-'
+        return med, runs[-1][1], cur_dir, past, avg
+    print("\n[패턴 지속(런렝스) — 3일추세가 중앙값 위/아래로 유지된 일수]  (예측 근거 축적)")
+    print(f"  {'지표':4} 중앙값 | 현재 {'방향':9} {'며칠째':5} | 과거 런들(일) 평균")
+    for k in ['큰','작','..','물','연예뷰']:
+        med,curlen,cdir,past,avg=runs_for(k)
+        print(f"  {k:4} {int(med):>4}% | {cdir:9} {curlen:>3}일째 | {past} 평균{avg}")
+
     # 발행→유입 시차
     lags=[(x[-1]-pdate(x[3])).days for x in rows if x[-1] and pdate(x[3])]
     if lags:
