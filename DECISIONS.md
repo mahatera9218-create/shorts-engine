@@ -1881,3 +1881,10 @@ Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
 
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
+
+## 2026-12-13(9) — 부동산 시세차익 = 급락만 아니라 급등락 양방향 (대표)
+- 대표: 시세차익은 급등락 같이 봐야. charming 예시가 급락뿐이라 급락으로 좁혔던 것 교정.
+- 반영: 부동산 트리거([시세차익]=급락·급등 섞기, 급등=저점/분양가→신고가 GTX·반도체·정비 호재지), 클로드-경제-글 [시세차익 모드](급등반전 훅 추가·리드 양방향), 제목-생성로직-역설계(급등반전 유형 추가). 오늘 이슈단지도 급락2+급등1(평택·시흥=급락 / 동탄역=급등)로 교체.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
