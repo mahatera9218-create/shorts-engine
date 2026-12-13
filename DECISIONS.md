@@ -1888,3 +1888,13 @@ Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
 
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
+
+## 2026-12-13(10) — 부동산 = 시세차익만(이슈 폐지) · 단지 풀 '많이' · 나머지 키워드 대표 직접
+- 대표: 부동산은 시세차익만 쓴다. 큰키워드·정책·부동산이슈 등 나머지 키워드는 대표가 직접 준다. → 시세차익 단지가 많아야 함.
+- 부동산 트리거: `이슈단지-<날짜>.md`를 **시세차익 단지 풀(급락·급등 12~15개)**로 전환(이슈 섹션 제거). 어사이드는 필요한 수만큼 뽑아 씀.
+- 큰키워드 트리거: 후보 넉넉히 유지하되 '예비' — 대표 직접 지정이 우선.
+- 어사이드 경제 루틴: 부동산=시세차익 풀만, 나머지 키워드=대표 직접(★★ 절대규칙·출처·배분 주석 갱신, 옛 '시세차익:이슈 3:1' 폐지 표기).
+- 오늘(12/13) 이슈단지 파일도 시세차익 풀 10개(급락 5·급등 5)로 교체.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
