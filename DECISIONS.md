@@ -1898,3 +1898,11 @@ Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
 
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
+
+## 2026-12-14 — 시세차익 모드를 집 스타일로 복구 (charming식 출처·해시태그·🏠 제거)
+- 대표: 경제 글 프롬프트 이상 — 출처 '기준:국토부'를 참조문헌으로 되돌리고, 집모양 이모지(🏠) 삭제, 해시태그 출력 안 되던 것 예전(20개)으로, '함께 보면 좋은 글 3개' 자리 복구.
+- 원인: 12-13 [시세차익 모드](charming)가 참조문헌→'기준:국토부', 해시태그 20→10, 끝에 🏠를 넣어 집 표준을 깨뜨림. '함께 보면 좋은 글'은 어사이드가 참조문헌↔해시태그 사이에 넣는데 그 앵커가 사라져 빠짐.
+- 수정(클로드-경제-글.md): 시세차익 모드 ⑧ 🏠 제거·이모지 금지, ⑨ 참조문헌 문구+어사이드 함께보면좋은글+해시태그 20으로 복구. 해시태그 10 공식 폐기(20 통일, 반드시 출력). line8 출력스펙·§12 검수 포인터도 동일 복구. 시세차익 모드가 덮는 건 길이·소제목·표·Q&A뿐, 출처·해시태그·함께보면좋은글은 집 스타일.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
