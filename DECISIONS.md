@@ -1913,3 +1913,11 @@ Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
 
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
+
+## 2026-12-15(2) — 가전 프롬프트 손질 + '글 위 가로줄(---)' 방지 (경제·가전 공통)
+- 대표: 가전 프롬프트도 경제처럼 고치고, 가끔 글 위에 깔리는 가로줄 방지.
+- 가로줄 원인 = 서식 마커 '구분선 `---`'가 네이버에서 가로줄로 깔림. → 경제·가전 둘 다 **`---` 구분선 마커 폐기**(섹션 구분은 빈 줄로). 부호 규칙·검수에 '`---` 금지' 명시.
+- 가전 제목도 '풍성하게' = 가운데를 단어 나열(제품A vs 제품B·흡입력·물걸레) 말고 동사로 엮은 자연스러운 구절(값은 반값인데 흡입력은 2배인…). 해시태그 20 반드시 출력 검수 추가.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
