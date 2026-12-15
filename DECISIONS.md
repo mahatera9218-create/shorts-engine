@@ -1906,3 +1906,10 @@ Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
 
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
+
+## 2026-12-15 — 부동산 시세차익 제목 '풍성하게': 가운데를 서술형으로 (대표)
+- 대표: 제목이 charming만큼 풍성하지 않음. 원인=우리 공식의 가운데가 '초등 N분·N호선·입주년' 단어 나열(·)이라 스펙표처럼 빈약. charming은 '초등학교 5분 품고 경춘선으로 서울 닿는 2019년 입주'처럼 동사로 엮은 서술형.
+- 수정: 제목 공식 가운데를 **서술형 한 구절**(입지 동사 품고/끼고/닿는/들어선 + 변동 동사 내려앉은/뛴/싸진/올라선 + 변동폭 숫자 녹이기 + [지역,] 앞세우기)로. 클로드-경제-글(line18·[시세차익 모드] 공식·예시 4개) + 생성로직 템플릿·적용예 갱신.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
