@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { TOOL_GROUPS, toolsInGroup } from "@/lib/tools/registry";
+import { TOOL_GROUPS, toolsInGroup, getTool } from "@/lib/tools/registry";
 import { GROUP_GUIDES } from "@/lib/tools/guides";
 import { getPostBySlug, stripHtml, SITE_URL } from "@/lib/wp";
+
+// 다른 분류지만 이어서 확인하면 좋은 계산기(교차 내부 링크). 실제 페이지가 있는 계산기만 거른다.
+const CROSS_GROUP: Record<string, string[]> = {
+  property: ["gift-tax", "inheritance-tax", "income-tax"],
+  gift: ["acquisition-tax", "property-tax", "capital-gains", "income-tax"],
+  income: ["four-insurance", "pension-credit", "unemployment", "dependent-nhis"],
+  insurance: ["income-tax", "retirement-tax", "seller-vat", "creator-business"],
+};
 
 export const dynamicParams = false;
 
@@ -35,6 +43,9 @@ export default async function GroupPage({ params }: { params: { group: string } 
     ...x,
     count: toolsInGroup(x.key).length,
   }));
+  const cross = (CROSS_GROUP[g.key] ?? [])
+    .map((s) => getTool(s))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t && t.published && t.group !== g.key));
 
   return (
     <div className="container article tool-page">
@@ -112,6 +123,20 @@ export default async function GroupPage({ params }: { params: { group: string } 
               <p>{f.a}</p>
             </div>
           ))}
+        </section>
+      ) : null}
+
+      {cross.length > 0 ? (
+        <section className="tool-section">
+          <h2>함께 보면 좋은 계산기</h2>
+          <ul className="tool-links">
+            {cross.map((t) => (
+              <li key={t.slug}>
+                <Link href={`/tools/${t.slug}`}>{t.short}</Link>
+                <small>{t.description}</small>
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
 

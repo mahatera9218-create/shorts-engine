@@ -10,6 +10,8 @@ export interface ToolMeta {
   related: string[]; // 관련 글 slug(존재하는 글만 표시)
   seeAlso: string[]; // 이어서 볼 계산기 slug(분류를 넘나드는 교차 링크)
   checked: string; // 규칙 확인일
+  /** 페이지 본문·링크를 마지막으로 고친 날(사이트맵 lastmod용). 없으면 checked를 쓴다. */
+  updated?: string;
 }
 
 export const TOOLS: ToolMeta[] = [
@@ -58,8 +60,9 @@ export const TOOLS: ToolMeta[] = [
     description: "수익 종류와 규모, 지속성으로 사업자등록 필요 여부와 세금 처리 방향(사업소득·기타소득)을 안내합니다.",
     published: true,
     related: ["saeopja-deungnok-gijun", "jonghap-sodeukse-singo-5wol", "seller-ganyi-ilban-gwase-chai"],
-    seeAlso: ["seller-vat", "income-tax", "dependent-nhis"],
+    seeAlso: ["seller-vat", "income-tax", "dependent-nhis", "four-insurance"],
     checked: "2026-10-18",
+    updated: "2026-12-24",
   },
   {
     slug: "pension-credit",
@@ -70,8 +73,9 @@ export const TOOLS: ToolMeta[] = [
     description: "연금저축·IRP 납입액과 소득 구간을 넣으면 올해 돌려받을(덜 낼) 세금을 계산합니다. 한도 600만/900만원, 공제율 16.5%·13.2%.",
     published: true,
     related: ["yeongeum-irp-semuchul-gongje-2026", "isa-vs-yeongeum-jeochuk", "sodeukse-yulpyo-2026"],
-    seeAlso: ["retirement-tax", "income-tax"],
+    seeAlso: ["retirement-tax", "income-tax", "four-insurance"],
     checked: "2026-11-02",
+    updated: "2026-12-24",
   },
   {
     slug: "jongbuse",
@@ -82,8 +86,9 @@ export const TOOLS: ToolMeta[] = [
     description: "보유 주택 공시가격 합계로 종합부동산세를 대략 계산합니다. 1세대 1주택 12억 공제·고령자·장기보유 세액공제 반영.",
     published: true,
     related: ["jongbuse-gibon-gongje", "yangdose-1jutaek-bigwase"],
-    seeAlso: ["property-tax", "capital-gains"],
+    seeAlso: ["property-tax", "capital-gains", "gift-tax", "inheritance-tax"],
     checked: "2026-11-02",
+    updated: "2026-12-24",
   },
   {
     slug: "gift-tax",
@@ -106,8 +111,9 @@ export const TOOLS: ToolMeta[] = [
     description: "양도가·취득가·보유/거주기간으로 양도소득세를 대략 계산합니다. 1세대 1주택 비과세(12억)·고가주택 안분·장기보유특별공제 반영.",
     published: true,
     related: ["yangdose-1jutaek-bigwase", "chwideukse-seyul-jutaek"],
-    seeAlso: ["acquisition-tax", "property-tax", "brokerage"],
+    seeAlso: ["acquisition-tax", "property-tax", "brokerage", "gift-tax"],
     checked: "2026-11-08",
+    updated: "2026-12-24",
   },
   {
     slug: "acquisition-tax",
@@ -118,8 +124,9 @@ export const TOOLS: ToolMeta[] = [
     description: "취득가와 주택 수·지역으로 취득세·지방교육세·농어촌특별세를 계산합니다. 다주택 중과·생애최초 감면 반영.",
     published: true,
     related: ["chwideukse-seyul-jutaek", "yangdose-1jutaek-bigwase"],
-    seeAlso: ["brokerage", "capital-gains", "jeonwolse"],
+    seeAlso: ["brokerage", "capital-gains", "jeonwolse", "gift-tax", "inheritance-tax"],
     checked: "2026-11-08",
+    updated: "2026-12-24",
   },
   {
     slug: "income-tax",
@@ -144,6 +151,7 @@ export const TOOLS: ToolMeta[] = [
     related: ["budongsan-jeungyeo-vs-sangsok", "jeungyeose-gongje-10nyeon", "jeungyeose-singo-bangbeop"],
     seeAlso: ["gift-tax", "jongbuse"],
     checked: "2026-11-08",
+    updated: "2026-12-24",
   },
   {
     slug: "property-tax",
@@ -180,6 +188,7 @@ export const TOOLS: ToolMeta[] = [
     related: ["jiyeok-geonbo-san-jeong", "pibuyangja-jagyeok-yogeon"],
     seeAlso: ["dependent-nhis", "unemployment"],
     checked: "2026-11-08",
+    updated: "2026-12-24",
   },
   {
     slug: "retirement-tax",
@@ -190,8 +199,9 @@ export const TOOLS: ToolMeta[] = [
     description: "퇴직금과 근속연수로 퇴직소득세를 대략 계산합니다. 근속연수공제·환산급여·연분연승 반영.",
     published: true,
     related: ["yeongeum-irp-semuchul-gongje-2026", "sodeukse-yulpyo-2026"],
-    seeAlso: ["pension-credit", "income-tax"],
+    seeAlso: ["pension-credit", "income-tax", "unemployment", "four-insurance"],
     checked: "2026-11-08",
+    updated: "2026-12-24",
   },
   {
     slug: "unemployment",
@@ -204,6 +214,7 @@ export const TOOLS: ToolMeta[] = [
     related: ["jiyeok-geonbo-san-jeong", "jonghap-sodeukse-singo-5wol"],
     seeAlso: ["four-insurance", "dependent-nhis"],
     checked: "2026-11-08",
+    updated: "2026-12-24",
   },
   {
     slug: "jeonwolse",
@@ -216,6 +227,7 @@ export const TOOLS: ToolMeta[] = [
     related: ["imdae-sodeuk-sinmungo"],
     seeAlso: ["brokerage", "rental-income"],
     checked: "2026-11-08",
+    updated: "2026-12-24",
   },
 ];
 
