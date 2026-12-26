@@ -2,7 +2,7 @@ import sys, csv, re, statistics as st
 from collections import defaultdict, Counter
 rows=[]
 with open(sys.argv[1],encoding='utf-8') as f:
-    r=csv.reader(f,delimiter='|'); next(r)
+    r=csv.reader(f,delimiter='|',quoting=csv.QUOTE_NONE); next(r)
     for x in r:
         if len(x)>=3 and x[2].strip(): rows.append(x)
 by=defaultdict(list)
