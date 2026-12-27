@@ -1953,3 +1953,9 @@ Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
 - `tools/card/card_gen.js`(Playwright HTML→1:1 1080 PNG) + `tools/card/fonts/`(Pretendard OFL) + README. 샘플 5종 렌더 확인(대표 승인).
 - 효과: 그록/실사 편집·저작권 리스크 0, 비용 0, 브랜드 일관. CLAUDE.md 14장(계산·시각화는 코드로)과 부합. '그록 제거' 고민의 사진 부분 상당 해소.
 - 다음: 조사블록 수치→카드 자동 매핑, 경제 사진 라인에 연동(본문 2~7 도식, 썸네일은 별도). 색/문구 대표 승인 완료.
+
+## 2026-12-27(2) — 경제 클로드 단독 생산 체계 세팅 (설계·지시문·크롭도구)
+- 대표: claude.ai 글창을 Claude Code 창으로 옮긴다(PC 없이 웹검색+글+node 도식+Drive 다 됨) → 그록·지피티 제거. 어사이드는 Drive 완성 패키지 읽어 임시저장.
+- 세팅: `docs/경제-클로드단독-생산-설계.md`(아키텍처·완성패키지 포맷·흐름·단계) + `docs/prompts/aside-경제-루틴-클로드단독.md`(어사이드 Drive 읽기판) + `tools/card/crop.js`(썸네일 1:1 크롭).
+- 썸네일=실사(대표 수집·저작권 판단 대표 책임, Claude Code는 크롭만), 본문2~N=도식카드. 수치=웹검색. 네이버 임시저장·발행은 어사이드/대표(금지선 유지).
+- 다음: 1편 시범 생산(소재→글·제목·도식·크롭→Drive 완성 패키지)로 어사이드 집히는지·품질 확인.
