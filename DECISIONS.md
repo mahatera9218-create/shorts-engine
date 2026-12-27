@@ -1978,3 +1978,9 @@ Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
 - **원본·설계·분석·트리거·미러는 계속 shorts-engine.** economy-factory의 규칙 파일은 복사본 → 규칙이 shorts-engine에서 바뀌면 운영총괄이 economy-factory로 배포(동기화). economy-factory에서 규칙 직접 수정 ❌.
 - 생산 흐름: 대표가 claude.ai/code에서 economy-factory 프로젝트 열고 "경제 N편 생산" → 완성 패키지를 Drive(15vBVrD…)에 저장 → 어사이드 임시저장 → 대표 발행.
 - 완성 패키지는 깃 아니라 Drive에 저장(어사이드가 깃은 못 보고 Drive는 봄).
+
+## 2026-12-27(6) — 경제 생산 키워드는 대표가 Code 창에 직접 입력 (어사이드 경유 폐기)
+- 예전: 어사이드가 claude.ai 글창을 조작(키워드 넣고 글 받기). 지금: 대표가 economy-factory(Claude Code) 창에 키워드 직접 → 생산 → Drive.
+- 어사이드 역할 축소 = **네이버 로그인·임시저장만**(Drive 완성 폴더 읽기→조립→임시저장). 키워드·글쓰기 관여 ❌.
+- aside-경제-루틴-클로드단독.md line 수정(생산 트리거 전제 → 대표 수동 생산).
+- 역할: 대표(키워드·발행) / 클로드 Code(글·제목·도식·크롭→Drive) / 어사이드(Drive→네이버 임시저장).
