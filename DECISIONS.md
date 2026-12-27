@@ -1971,3 +1971,10 @@ Claude-Session: https://claude.ai/code/session_01HNJTaMMcXgMjQhv2iW7WGc
 - 대표 결정: **웹검색이면 충분**(국토부 API 연동 보류). 정밀 층·날짜 정답은 국토부지만, 보도된 거래 인용으로 charming식 글 가능.
 - 반영: `docs/prompts/경제-생산-claude-code.md` ② 보강 — 부동산은 단지명 특정 검색 필수(쿼리 예시), 정밀값 안 잡히면 명시된 거래만 인용·나머지 '미확인', 전후가 2건 못 구하면 다음 단지로. 추정·날조 ❌.
 - 그록 완전 제거에 한 걸음 더(수치·사진 둘 다 그록 없이 가능 확인). 실제 전환 착수는 대표 지시 시.
+
+## 2026-12-27(5) — 경제 생산 전용 저장소 분리 (economy-factory, private)
+- 대표: 생산과 운영·설계가 안 섞이게 프로젝트 폴더를 따로 둔다.
+- 생성: `mahatera9218-create/economy-factory`(private, main). 생산에 필요한 것만 복사 = CLAUDE.md(생산전용) + 클로드-경제-글.md + 경제-생산-claude-code.md + tools/card(도식5종·crop·Pretendard).
+- **원본·설계·분석·트리거·미러는 계속 shorts-engine.** economy-factory의 규칙 파일은 복사본 → 규칙이 shorts-engine에서 바뀌면 운영총괄이 economy-factory로 배포(동기화). economy-factory에서 규칙 직접 수정 ❌.
+- 생산 흐름: 대표가 claude.ai/code에서 economy-factory 프로젝트 열고 "경제 N편 생산" → 완성 패키지를 Drive(15vBVrD…)에 저장 → 어사이드 임시저장 → 대표 발행.
+- 완성 패키지는 깃 아니라 Drive에 저장(어사이드가 깃은 못 보고 Drive는 봄).
