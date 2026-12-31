@@ -5,7 +5,12 @@ import { TOOLS, TOOL_GROUPS, toolsInGroup } from "@/lib/tools/registry";
 export const revalidate = 3600;
 
 // 2026-12-24: 홈 본문 보강·그룹 허브에 '함께 보면 좋은 계산기' 추가로 내용이 실제로 바뀐 날.
+// (2026-12-31: 다른 19개 페이지의 lastmod는 그대로 두고, 아래 10개만 이번 변경일로 올렸다 —
+//  /tools 허브·계산기 7개(rental-income, dependent-nhis, gift-tax, income-tax, property-tax,
+//  brokerage, seller-vat)·/p/privacy·/p/terms. 홈·그룹 허브 4개는 12-24 값을 유지.)
 const HUB_CONTENT_UPDATED = "2026-12-24";
+// 2026-12-31: /tools 허브 본문(FAQ·설명)을 정비한 날.
+const TOOLS_HUB_UPDATED = "2026-12-31";
 
 // 계산기 페이지 본문·링크 수정일(updated)이 있으면 그날, 없으면 규칙 확인일(checked).
 const toolUpdated = (t: { checked: string; updated?: string }) => t.updated ?? t.checked;
@@ -45,28 +50,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}/category/${c.slug}`,
       lastModified: posts.find((p) => postCategory(p)?.slug === c.slug)?.modified,
     }));
-  // 계산기 그룹 페이지: 그 그룹에서 가장 최근에 바뀐 계산기 날짜와, 허브 본문을 고친 날 중 최신.
+  // 계산기 그룹 페이지: 허브 본문을 마지막으로 고친 날(HUB_CONTENT_UPDATED).
+  // 계산기 한 개의 수정은 그 계산기 URL의 lastmod로만 반영한다.
   const groupUrls = TOOL_GROUPS.filter((g) => toolsInGroup(g.key).length > 0).map((g) => ({
     url: `${SITE_URL}/tools/group/${g.key}`,
-    lastModified: newest([
-      ...toolsInGroup(g.key)
-        .filter((t) => t.published)
-        .map(toolUpdated),
-      HUB_CONTENT_UPDATED,
-    ]),
+    lastModified: HUB_CONTENT_UPDATED,
   }));
   const toolUrls = publishedTools.length > 0
     ? [
-        // /tools 허브는 이번에 내용을 고치지 않아, 예전처럼 규칙 확인일 중 가장 최근 날짜를 쓴다.
-        { url: `${SITE_URL}/tools`, lastModified: newest(publishedTools.map((t) => t.checked)) },
+        // /tools 허브는 본문을 마지막으로 고친 날(2026-12-31).
+        { url: `${SITE_URL}/tools`, lastModified: TOOLS_HUB_UPDATED },
         ...groupUrls,
         ...publishedTools.map((t) => ({ url: `${SITE_URL}/tools/${t.slug}`, lastModified: toolUpdated(t) })),
       ]
     : [];
-  // 홈은 글·계산기 페이지·홈 본문 중 가장 최근에 바뀐 날짜.
+  // 홈은 홈 본문과 글 중 가장 최근에 바뀐 날짜(계산기 개별 수정은 홈 본문 변경이 아니다).
   const homeUpdated = newest([
     ...posts.map((p) => p.modified),
-    ...publishedTools.map(toolUpdated),
     HUB_CONTENT_UPDATED,
   ]);
   return [{ url: SITE_URL, lastModified: homeUpdated }, ...catUrls, ...toolUrls, ...postUrls, ...pageUrls];

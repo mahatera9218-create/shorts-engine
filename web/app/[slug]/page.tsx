@@ -19,6 +19,7 @@ import Thumb from "@/components/Thumb";
 import { toolsForPost, getTool } from "@/lib/tools/registry";
 import { POST_LINKS } from "@/lib/tools/guides";
 import { sized } from "@/lib/imgsize";
+import { absoluteUrl, INDEX_ROBOTS } from "@/lib/seo";
 
 // 글이 모두 저장소 파일에 있으므로 빌드 때 전부 미리 만든다(완전 정적).
 // 서버리스 렌더가 없어 5xx 여지 0. 없는 주소는 정적 404. 새 글은 배포 때 반영.
@@ -47,8 +48,12 @@ export async function generateMetadata({
     title,
     description: desc,
     alternates: { canonical: `/${post.slug}` },
+    robots: INDEX_ROBOTS,
     openGraph: {
       type: "article",
+      siteName: SITE_NAME,
+      locale: "ko_KR",
+      url: absoluteUrl(`/${post.slug}`),
       title,
       description: desc,
       images: hero ? [{ url: hero }] : undefined,

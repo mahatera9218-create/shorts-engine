@@ -53,6 +53,9 @@ const nextConfig = {
       ["/jeungyeo-vs-sangsok-eoddi-yuri", "/tools/group/gift"],
       // 부가세 환급 요건 → 온라인 셀러 부가세(간이·일반) 비교
       ["/budaese-hwangeup-yogeon", "/tools/seller-vat"],
+      // ---- 2026-12-31: 3개월 노출이 남아 있던 옛 404 → 현행 계산기 ----
+      // 부가세 간이·일반 신고 안내 → 온라인 셀러 간이과세·일반과세 비교
+      ["/budaese-gagan-singo", "/tools/seller-vat"],
       // ---- 2026-12-24: 11-29 삭제된 AI 가이드 글 15편 → 주제가 맞는 현행 계산기·허브 ----
       // 연금저축·IRP 세액공제 → 연금저축·IRP 세액공제 계산기
       ["/yeongeum-irp-semuchul-gongje-2026", "/tools/pension-credit"],

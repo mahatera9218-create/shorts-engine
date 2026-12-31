@@ -5,11 +5,13 @@ import PostCard from "@/components/PostCard";
 
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL, SITE_DESC, EDITOR_NAME } from "@/lib/wp";
+import { pageMetadata } from "@/lib/seo";
 
 // 홈도 빌드 때 미리 만든다(완전 정적). 새 글은 배포 때 반영.
 export const dynamic = "force-static";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+// 홈 메타: 자기참조 canonical(https://astacgroup.com) · og:url 홈 · index, follow.
+export const metadata: Metadata = pageMetadata({ path: "/", description: SITE_DESC });
 
 // 분류별 소개 문단 — 계산기의 실제 내용(registry·guides)에 있는 사실만 적는다.
 const GROUP_INTRO: Record<string, string> = {
