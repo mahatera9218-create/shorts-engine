@@ -12,6 +12,8 @@ export interface ToolMeta {
   checked: string; // 규칙 확인일
   /** 페이지 본문·링크를 마지막으로 고친 날(사이트맵 lastmod용). 없으면 checked를 쓴다. */
   updated?: string;
+  /** 함께 보면 좋은 다른 분류 허브 키(TOOL_GROUPS.key). 페이지 하단에 허브 링크로 보인다. */
+  otherGroups?: string[];
 }
 
 export const TOOLS: ToolMeta[] = [
@@ -24,8 +26,9 @@ export const TOOLS: ToolMeta[] = [
     description: "연 월세 수입 2,000만원 이하 집주인이 분리과세(14%)와 종합과세 중 어느 쪽이 세금이 적은지 비교합니다.",
     published: true,
     related: ["imdae-sodeuk-sinmungo", "sodeukse-yulpyo-2026", "jonghap-sodeukse-singo-5wol"],
-    seeAlso: ["income-tax", "dependent-nhis"],
+    seeAlso: ["income-tax", "dependent-nhis", "jeonwolse", "brokerage"],
     checked: "2026-10-18",
+    updated: "2026-12-31",
   },
   {
     slug: "seller-vat",
@@ -36,8 +39,9 @@ export const TOOLS: ToolMeta[] = [
     description: "연 매출과 매입으로 간이과세자와 일반과세자의 부가가치세를 비교하고, 납부면제 여부와 세금계산서 발급 의무를 확인합니다.",
     published: true,
     related: ["seller-ganyi-ilban-gwase-chai", "saeopja-deungnok-gijun", "jonghap-sodeukse-singo-5wol"],
-    seeAlso: ["creator-business", "income-tax"],
+    seeAlso: ["creator-business", "income-tax", "dependent-nhis"],
     checked: "2026-10-18",
+    updated: "2026-12-31",
   },
   {
     slug: "dependent-nhis",
@@ -48,8 +52,9 @@ export const TOOLS: ToolMeta[] = [
     description: "소득과 재산 기준으로 건강보험 피부양자 자격이 유지될지, 탈락 가능성이 있는지 대략 판정합니다.",
     published: true,
     related: ["pibuyangja-jagyeok-yogeon", "jiyeok-geonbo-san-jeong", "imdae-sodeuk-sinmungo"],
-    seeAlso: ["four-insurance", "rental-income", "creator-business"],
+    seeAlso: ["four-insurance", "rental-income", "creator-business", "seller-vat"],
     checked: "2026-10-18",
+    updated: "2026-12-31",
   },
   {
     slug: "creator-business",
@@ -101,6 +106,7 @@ export const TOOLS: ToolMeta[] = [
     related: ["jeungyeose-gongje-10nyeon", "jeungyeose-singo-bangbeop", "budongsan-jeungyeo-vs-sangsok"],
     seeAlso: ["inheritance-tax", "acquisition-tax"],
     checked: "2026-11-02",
+    updated: "2026-12-31",
   },
   {
     slug: "capital-gains",
@@ -111,9 +117,10 @@ export const TOOLS: ToolMeta[] = [
     description: "양도가·취득가·보유/거주기간으로 양도소득세를 대략 계산합니다. 1세대 1주택 비과세(12억)·고가주택 안분·장기보유특별공제 반영.",
     published: true,
     related: ["yangdose-1jutaek-bigwase", "chwideukse-seyul-jutaek"],
-    seeAlso: ["acquisition-tax", "property-tax", "brokerage", "gift-tax"],
+    seeAlso: ["acquisition-tax", "property-tax", "brokerage", "gift-tax", "inheritance-tax"],
     checked: "2026-11-08",
     updated: "2026-12-24",
+    otherGroups: ["gift"],
   },
   {
     slug: "acquisition-tax",
@@ -127,6 +134,7 @@ export const TOOLS: ToolMeta[] = [
     seeAlso: ["brokerage", "capital-gains", "jeonwolse", "gift-tax", "inheritance-tax"],
     checked: "2026-11-08",
     updated: "2026-12-24",
+    otherGroups: ["gift"],
   },
   {
     slug: "income-tax",
@@ -137,8 +145,9 @@ export const TOOLS: ToolMeta[] = [
     description: "종합소득금액과 공제로 과세표준·산출세액·지방소득세를 계산하고 한계세율을 보여 줍니다.",
     published: true,
     related: ["jonghap-sodeukse-singo-5wol", "sodeukse-yulpyo-2026", "saeopja-deungnok-gijun", "imdae-sodeuk-sinmungo"],
-    seeAlso: ["pension-credit", "rental-income", "seller-vat"],
+    seeAlso: ["pension-credit", "rental-income", "seller-vat", "unemployment"],
     checked: "2026-11-08",
+    updated: "2026-12-31",
   },
   {
     slug: "inheritance-tax",
@@ -162,8 +171,9 @@ export const TOOLS: ToolMeta[] = [
     description: "공시가격으로 주택 재산세를 대략 계산합니다. 1세대 1주택 특례세율·도시지역분·지방교육세 반영.",
     published: true,
     related: ["jongbuse-gibon-gongje", "chwideukse-seyul-jutaek"],
-    seeAlso: ["jongbuse", "acquisition-tax"],
+    seeAlso: ["jongbuse", "acquisition-tax", "gift-tax"],
     checked: "2026-11-08",
+    updated: "2026-12-31",
   },
   {
     slug: "brokerage",
@@ -176,6 +186,7 @@ export const TOOLS: ToolMeta[] = [
     related: ["chwideukse-seyul-jutaek", "yangdose-1jutaek-bigwase"],
     seeAlso: ["acquisition-tax", "jeonwolse", "capital-gains"],
     checked: "2026-11-08",
+    updated: "2026-12-31",
   },
   {
     slug: "four-insurance",
@@ -239,6 +250,9 @@ export const TOOL_GROUPS: { key: string; name: string; desc: string }[] = [
   { key: "income", name: "소득·사업 세금", desc: "벌이에 대한 세금" },
   { key: "insurance", name: "건강보험·연금", desc: "4대보험과 노후 준비" },
 ];
+
+export const getGroup = (key: string): { key: string; name: string; desc: string } | undefined =>
+  TOOL_GROUPS.find((g) => g.key === key);
 
 export const groupOf = (slug: string): { key: string; name: string; desc: string } | undefined => {
   const t = TOOLS.find((x) => x.slug === slug);

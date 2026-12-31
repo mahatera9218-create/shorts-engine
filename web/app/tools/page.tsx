@@ -3,14 +3,18 @@ import Link from "next/link";
 import { TOOLS, TOOL_GROUPS, toolsInGroup } from "@/lib/tools/registry";
 import { GROUP_GUIDES } from "@/lib/tools/guides";
 import { getPostBySlug, stripHtml, SITE_URL } from "@/lib/wp";
+import { pageMetadata, INDEX_ROBOTS, NOINDEX_ROBOTS } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "세금 계산기 — 부동산·상속증여·소득·건강보험",
-  description:
-    "집·상속·소득·건강보험 세금을 주제별로 모은 계산기. 취득세·재산세·양도세·증여세·상속세·부가세·연금 공제까지 내 경우로 바로 계산합니다.",
-  alternates: { canonical: "/tools" },
-  robots: TOOLS.some((t) => t.published) ? { index: true, follow: true } : { index: false, follow: false },
-};
+const TOOLS_HUB_TITLE = "세금 계산기 — 부동산·상속증여·소득·건강보험";
+const TOOLS_HUB_DESC =
+  "집·상속·소득·건강보험 세금을 주제별로 모은 계산기. 취득세·재산세·양도세·증여세·상속세·부가세·연금 공제까지 내 경우로 바로 계산합니다.";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/tools",
+  title: TOOLS_HUB_TITLE,
+  description: TOOLS_HUB_DESC,
+  robots: TOOLS.some((t) => t.published) ? INDEX_ROBOTS : NOINDEX_ROBOTS,
+});
 
 const FAQ: Array<{ q: string; a: string }> = [
   {
@@ -28,6 +32,14 @@ const FAQ: Array<{ q: string; a: string }> = [
   {
     q: "세율과 한도는 어느 시점 기준인가요?",
     a: "계산기마다 '기준 규칙' 날짜를 표시하고 그 시점의 공개 자료를 반영했습니다. 세율·공제 한도·보험료율은 해마다 바뀌므로, 신고·계약 직전에 국세청·공단 고시로 한 번 더 확인하세요.",
+  },
+  {
+    q: "계산 로직은 어떻게 검증하나요?",
+    a: "각 계산기의 세율·공제 구간·계산식은 공개된 법령과 고시를 옮긴 모듈로 만들고, 자동 테스트로 계산 결과를 검증합니다. 제도가 바뀌면 각 계산기의 기준 규칙 날짜와 함께 갱신합니다.",
+  },
+  {
+    q: "휴대폰에서도 계산할 수 있나요?",
+    a: "네. 모든 계산기는 휴대폰 브라우저에서 바로 동작하며, 입력값은 기기 안에서만 계산되어 서버로 전송·저장되지 않습니다. 회원가입이나 앱 설치도 필요 없습니다.",
   },
 ];
 

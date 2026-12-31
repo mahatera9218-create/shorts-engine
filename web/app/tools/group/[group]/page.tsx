@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { TOOL_GROUPS, toolsInGroup, getTool } from "@/lib/tools/registry";
 import { GROUP_GUIDES } from "@/lib/tools/guides";
 import { getPostBySlug, stripHtml, SITE_URL } from "@/lib/wp";
+import { pageMetadata } from "@/lib/seo";
 
 // 다른 분류지만 이어서 확인하면 좋은 계산기(교차 내부 링크). 실제 페이지가 있는 계산기만 거른다.
 const CROSS_GROUP: Record<string, string[]> = {
@@ -22,11 +23,11 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { group: string } }): Metadata {
   const g = TOOL_GROUPS.find((x) => x.key === params.group);
   if (!g) return { title: "세금 계산기" };
-  return {
+  return pageMetadata({
+    path: `/tools/group/${g.key}`,
     title: `${g.name} 계산기 — ${g.desc}`,
     description: `${g.name} 관련 세금 계산기 모음. ${g.desc}. 내 상황을 넣으면 세금을 바로 계산합니다.`,
-    alternates: { canonical: `/tools/group/${g.key}` },
-  };
+  });
 }
 
 export default async function GroupPage({ params }: { params: { group: string } }) {
@@ -83,6 +84,22 @@ export default async function GroupPage({ params }: { params: { group: string } 
             {guide.steps.map((s, i) => <li key={i}>{s}</li>)}
           </ol>
 
+          {guide.choose && guide.choose.length > 0 ? (
+            <>
+              <h2>무엇을 고르면 되는지</h2>
+              <ul className="tool-links">
+                {guide.choose.map((c, i) => (
+                  <li key={i}>
+                    <span>{c.when}</span>
+                    <br />
+                    <Link href={`/tools/${c.slug}`}>{c.pick} →</Link>
+                    <small>{c.why}</small>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+
           <h2>계산 예시</h2>
           <p className="tool-example-lead">{guide.example.title}</p>
           <figure className="wp-block-table">
@@ -98,6 +115,15 @@ export default async function GroupPage({ params }: { params: { group: string } 
             </table>
           </figure>
           {guide.example.note ? <p className="tool-example-note">{guide.example.note}</p> : null}
+
+          {guide.cautions && guide.cautions.length > 0 ? (
+            <>
+              <h2>주의사항</h2>
+              <ul>
+                {guide.cautions.map((c, i) => <li key={i}>{c}</li>)}
+              </ul>
+            </>
+          ) : null}
         </section>
       ) : null}
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import fs from "node:fs";
 import path from "node:path";
 import { SITE_NAME, SITE_URL, SITE_DESC, EDITOR_NAME, CONTACT_EMAIL } from "@/lib/wp";
+import { HOME_TITLE } from "@/lib/seo";
 import Menu from "@/components/Menu";
 
 const ADSENSE_CLIENT =
@@ -11,12 +12,13 @@ const ADSENSE_CLIENT =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — 세무·절세·연금을 쉽게`,
+    default: HOME_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESC,
-  openGraph: { type: "website", siteName: SITE_NAME, locale: "ko_KR", url: SITE_URL },
-  robots: { index: true, follow: true },
+  // og:url·robots는 각 페이지가 lib/seo.ts의 pageMetadata()로 지정한다(2026-12-31).
+  // 여기에 robots를 두면 404 페이지에도 index, follow가 함께 출력되므로 두지 않는다.
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "ko_KR" },
   alternates: { types: { "application/rss+xml": `${SITE_URL}/rss.xml` } },
   // 검색엔진 소유확인(공개 토큰). 네이버 서치어드바이저.
   verification: {

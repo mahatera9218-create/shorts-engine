@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ToolMeta } from "@/lib/tools/registry";
-import { groupOf, siblingTools, seeAlsoTools } from "@/lib/tools/registry";
+import { groupOf, getGroup, siblingTools, seeAlsoTools } from "@/lib/tools/registry";
 import type { ToolGuide } from "@/lib/tools/guides";
 import { getPostBySlug, stripHtml, SITE_NAME, SITE_URL } from "@/lib/wp";
 import AdSlot from "@/components/AdSlot";
@@ -30,6 +30,9 @@ export default async function ToolShell({
   const siblings = siblingTools(tool.slug);
   const also = seeAlsoTools(tool.slug);
   const group = groupOf(tool.slug);
+  const otherGroups = (tool.otherGroups ?? [])
+    .map((k) => getGroup(k))
+    .filter((g): g is NonNullable<typeof g> => Boolean(g && g.key !== tool.group));
   const allFaq = [...(faq ?? []), ...(guide?.faq ?? [])];
   return (
     <div className="container article tool-page">
@@ -154,7 +157,7 @@ export default async function ToolShell({
       </details>
       </div>
 
-      {siblings.length > 0 || also.length > 0 || related.length > 0 ? (
+      {siblings.length > 0 || also.length > 0 || otherGroups.length > 0 || related.length > 0 ? (
         <section className="tool-section">
           <h2>관련 계산기·가이드</h2>
           {siblings.length > 0 ? (
@@ -178,6 +181,19 @@ export default async function ToolShell({
                   <li key={t.slug}>
                     <Link href={`/tools/${t.slug}`}>{t.short}</Link>
                     <small>{t.audience}</small>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+          {otherGroups.length > 0 ? (
+            <>
+              <h3 className="tool-links-head">함께 보는 분류</h3>
+              <ul className="tool-links">
+                {otherGroups.map((g) => (
+                  <li key={g.key}>
+                    <Link href={`/tools/group/${g.key}`}>{g.name} 계산기 모음</Link>
+                    <small>{g.desc}</small>
                   </li>
                 ))}
               </ul>
